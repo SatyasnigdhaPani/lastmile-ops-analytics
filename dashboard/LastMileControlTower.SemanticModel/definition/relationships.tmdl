@@ -1,0 +1,59 @@
+relationship d813166d-0cfb-5108-8004-f33fde52d0f0
+	fromColumn: fact_pickup.date
+	toColumn: dim_date.date
+
+relationship c1b415cf-2e56-50b2-884f-9f4378a9001a
+	fromColumn: fact_pickup.region_key
+	toColumn: dim_region.region_key
+
+relationship e0b512e9-ff46-5c61-af6a-38fdcc60a93b
+	fromColumn: fact_pickup.courier_key
+	toColumn: dim_courier.courier_key
+
+relationship a482bc5f-b2d2-590c-8b54-7d9de4268715
+	fromColumn: fact_pickup.hour
+	toColumn: dim_hour.hour
+
+relationship 23f92c12-2390-534b-a2b4-6004c6d895c0
+	fromColumn: fact_delivery.date
+	toColumn: dim_date.date
+
+relationship b427ba81-f66c-5259-be0d-aef4c4ce4924
+	fromColumn: fact_delivery.region_key
+	toColumn: dim_region.region_key
+
+relationship f6619a66-e940-5fc5-907c-8071020c006b
+	fromColumn: fact_delivery.courier_key
+	toColumn: dim_courier.courier_key
+
+relationship 2f5806a7-49f7-595b-8db7-3dc01e0e0c99
+	fromColumn: fact_delivery.hour
+	toColumn: dim_hour.hour
+
+relationship bcfcfca6-de2d-51ac-b91d-9638a7bedb52
+	fromColumn: fact_courier_day.date
+	toColumn: dim_date.date
+
+relationship c9fee575-8ba2-587e-84b5-48c24b7131b0
+	fromColumn: fact_courier_day.courier_key
+	toColumn: dim_courier.courier_key
+
+relationship 05d14451-20b4-508b-b6fb-f0a82ac1a8de
+	fromColumn: fact_region_day.date
+	toColumn: dim_date.date
+
+relationship bc1134b1-2669-5b5a-9502-0ba27cd7ccc2
+	fromColumn: fact_region_day.region_key
+	toColumn: dim_region.region_key
+
+relationship 909a3f55-3fe3-5d0f-b227-8665a3d0e5a3
+	fromColumn: fact_anomalies.date
+	toColumn: dim_date.date
+
+relationship 30ff1101-7d9d-50de-b97e-05bd14a37bc3
+	fromColumn: fact_anomalies.region_key
+	toColumn: dim_region.region_key
+
+relationship 70f926fb-b533-5784-ba4a-d0d0ce8e9b17
+	fromColumn: agg_scan_compliance_courier.courier_key
+	toColumn: dim_courier.courier_key

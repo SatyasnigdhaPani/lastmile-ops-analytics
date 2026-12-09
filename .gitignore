@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+data/raw/
+data/*.duckdb
+data/*.duckdb.wal
+data/test*.duckdb
+*.part
+~$*.xlsx
+.pbi/localSettings.json
+.pbi/cache.abf
+.schema-cache/
+# the two largest exports (~140 MB) are rebuilt by scripts/03_build_kpis.py
+data/processed/fact_pickup.csv
+data/processed/fact_delivery.csv
+RESUME_BULLETS.md

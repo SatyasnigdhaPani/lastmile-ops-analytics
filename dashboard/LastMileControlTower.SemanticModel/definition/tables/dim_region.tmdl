@@ -1,0 +1,79 @@
+table dim_region
+	lineageTag: 5dd83021-5a16-57ab-a867-d8aeeb224476
+
+	column region_key
+		dataType: string
+		isHidden
+		isKey
+		summarizeBy: none
+		lineageTag: add9b865-29b2-5e81-ae20-e0be5ea526d2
+		sourceColumn: region_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_code
+		dataType: string
+		isHidden
+		summarizeBy: none
+		lineageTag: f815e29e-f9e6-5a5d-9f54-481801dcefbb
+		sourceColumn: city_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		summarizeBy: none
+		lineageTag: 7cf8c53c-a5f9-5b54-aa9a-45190d46bcbb
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_id
+		dataType: int64
+		summarizeBy: none
+		formatString: 0
+		lineageTag: aaf19d39-e39b-5be8-8f10-8f543e5544f4
+		sourceColumn: region_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_name
+		dataType: string
+		summarizeBy: none
+		lineageTag: 8a4080d1-eb8f-508d-ad4a-0bd606f3d23f
+		sourceColumn: region_name
+		sortByColumn: region_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column lat
+		dataType: double
+		summarizeBy: none
+		dataCategory: Latitude
+		formatString: #,0.0
+		lineageTag: 83d21f0d-1ad9-5366-881c-4fc9d6e2bd00
+		sourceColumn: lat
+
+		annotation SummarizationSetBy = Automatic
+
+	column lng
+		dataType: double
+		summarizeBy: none
+		dataCategory: Longitude
+		formatString: #,0.0
+		lineageTag: c018a1f0-9664-531c-8d37-85ceda3d53e8
+		sourceColumn: lng
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_region = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_region.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"region_key", type text}, {"city_code", type text}, {"city", type text}, {"region_id", Int64.Type}, {"region_name", type text}, {"lat", type number}, {"lng", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

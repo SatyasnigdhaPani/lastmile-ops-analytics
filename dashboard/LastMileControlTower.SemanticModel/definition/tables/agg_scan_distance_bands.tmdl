@@ -1,0 +1,48 @@
+table agg_scan_distance_bands
+	lineageTag: be4ce6c1-9530-53f1-9346-24cfa82da7c4
+
+	column city_code
+		dataType: string
+		isHidden
+		summarizeBy: none
+		lineageTag: 102c20e3-6ae8-5556-8ce5-df86038c42c6
+		sourceColumn: city_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column scan_type
+		dataType: string
+		summarizeBy: none
+		lineageTag: 6c54dade-e147-5dbf-ad1b-fc27f734158c
+		sourceColumn: scan_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column distance_band
+		dataType: string
+		summarizeBy: none
+		lineageTag: 8cb0137f-d47e-55ef-aed7-f7e8017ff0c3
+		sourceColumn: distance_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column scans
+		dataType: int64
+		summarizeBy: sum
+		formatString: 0
+		lineageTag: 79e076e9-64a5-56d1-8576-e775e19b1904
+		sourceColumn: scans
+
+		annotation SummarizationSetBy = Automatic
+
+	partition agg_scan_distance_bands = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "agg_scan_distance_bands.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"city_code", type text}, {"scan_type", type text}, {"distance_band", type text}, {"scans", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

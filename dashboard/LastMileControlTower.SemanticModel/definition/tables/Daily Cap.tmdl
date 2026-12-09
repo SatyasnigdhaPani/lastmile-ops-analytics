@@ -1,0 +1,21 @@
+table 'Daily Cap'
+	lineageTag: 0a98960d-cddd-5896-949a-7bde0ac63cbd
+
+	column 'Daily Cap'
+		dataType: int64
+		formatString: 0
+		lineageTag: 42c7ebd5-19e5-51ef-bcfb-b30cbe6e1099
+		summarizeBy: none
+		sourceColumn: Daily Cap
+
+		annotation SummarizationSetBy = User
+
+	partition 'Daily Cap' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromColumns({List.Numbers(25, 8, 5)}, type table [Daily Cap = Int64.Type])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,66 @@
+table agg_breach_drivers
+	lineageTag: ca5655ba-0cb0-510d-9987-fefc8ac2e982
+
+	column city_code
+		dataType: string
+		isHidden
+		summarizeBy: none
+		lineageTag: d79cbece-74da-534b-b9a7-30185e5dd6d4
+		sourceColumn: city_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver
+		dataType: string
+		summarizeBy: none
+		lineageTag: ad49e3ef-2579-5e83-8e43-7ba471f3a443
+		sourceColumn: driver
+
+		annotation SummarizationSetBy = Automatic
+
+	column level
+		dataType: string
+		summarizeBy: none
+		lineageTag: 074efaa6-05c8-516a-bf3e-008eabb569e7
+		sourceColumn: level
+
+		annotation SummarizationSetBy = Automatic
+
+	column pickups
+		dataType: int64
+		summarizeBy: sum
+		formatString: 0
+		lineageTag: de6d647c-2af3-5d0f-a16b-3b3b47018355
+		sourceColumn: pickups
+
+		annotation SummarizationSetBy = Automatic
+
+	column late_pickups
+		dataType: int64
+		summarizeBy: sum
+		formatString: 0
+		lineageTag: df1b7349-9541-5523-8e79-0eb4d9b975d1
+		sourceColumn: late_pickups
+
+		annotation SummarizationSetBy = Automatic
+
+	column late_rate
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: sum
+		lineageTag: 944db15b-abf1-5910-8f71-5735ddcd672b
+		sourceColumn: late_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition agg_breach_drivers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "agg_breach_drivers.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"city_code", type text}, {"driver", type text}, {"level", type text}, {"pickups", Int64.Type}, {"late_pickups", Int64.Type}, {"late_rate", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

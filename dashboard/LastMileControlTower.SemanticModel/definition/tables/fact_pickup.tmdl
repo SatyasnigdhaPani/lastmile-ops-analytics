@@ -1,0 +1,133 @@
+table fact_pickup
+	lineageTag: 89c60055-10cc-50c3-8577-01e852ad0368
+
+	column package_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		lineageTag: 0a5bcbdf-1505-5bc4-88af-4841792ea96a
+		sourceColumn: package_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_key
+		dataType: string
+		isHidden
+		summarizeBy: none
+		lineageTag: 45f8914a-e57e-50b0-b290-a615d9bd20d9
+		sourceColumn: region_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column courier_key
+		dataType: string
+		isHidden
+		summarizeBy: none
+		lineageTag: 7ff20cb2-dce1-5e82-aeb4-f2e77b904bf0
+		sourceColumn: courier_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column aoi_type
+		dataType: string
+		summarizeBy: none
+		lineageTag: 3f03273a-fe11-51b1-b8bb-1c26b81871ad
+		sourceColumn: aoi_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		formatString: dd mmm yyyy
+		lineageTag: 01bb892d-dade-5b2e-b6ca-65bda9413e6c
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column hour
+		dataType: int64
+		summarizeBy: none
+		isHidden
+		formatString: 0
+		lineageTag: 715a11da-9b12-55c0-9ad4-51581dc8a960
+		sourceColumn: hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column window_start_hour
+		dataType: int64
+		summarizeBy: none
+		formatString: 0
+		lineageTag: 3fedd6e5-98eb-586a-96e5-68adc582cdca
+		sourceColumn: window_start_hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column sla_status
+		dataType: string
+		summarizeBy: none
+		lineageTag: 2bb2ed2c-e16d-5cd5-96b0-5d0a1bcc4e5c
+		sourceColumn: sla_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column sla_met
+		dataType: int64
+		isHidden
+		summarizeBy: sum
+		formatString: 0
+		lineageTag: d8937069-df37-5a04-a4d6-13a939958e2d
+		sourceColumn: sla_met
+
+		annotation SummarizationSetBy = Automatic
+
+	column accept_to_pickup_min
+		dataType: double
+		summarizeBy: sum
+		formatString: #,0.0
+		lineageTag: 194da24f-9e32-54d5-94f3-a57a781465bf
+		sourceColumn: accept_to_pickup_min
+
+		annotation SummarizationSetBy = Automatic
+
+	column minutes_past_window
+		dataType: double
+		summarizeBy: sum
+		formatString: #,0.0
+		lineageTag: 675474f9-e362-54c8-94b1-c69718feaf5e
+		sourceColumn: minutes_past_window
+
+		annotation SummarizationSetBy = Automatic
+
+	column window_length_min
+		dataType: double
+		isHidden
+		summarizeBy: sum
+		formatString: #,0.0
+		lineageTag: 948f95a8-1989-58b0-9646-dc9cd8239883
+		sourceColumn: window_length_min
+
+		annotation SummarizationSetBy = Automatic
+
+	column scan_distance
+		dataType: double
+		summarizeBy: sum
+		formatString: #,0.0
+		lineageTag: 2bb2b592-737e-5930-b220-6f9d71d6e8cd
+		sourceColumn: scan_distance
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_pickup = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_pickup.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"package_id", type text}, {"region_key", type text}, {"courier_key", type text}, {"aoi_type", type text}, {"date", type date}, {"hour", Int64.Type}, {"window_start_hour", Int64.Type}, {"sla_status", type text}, {"sla_met", Int64.Type}, {"accept_to_pickup_min", type number}, {"minutes_past_window", type number}, {"window_length_min", type number}, {"scan_distance", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

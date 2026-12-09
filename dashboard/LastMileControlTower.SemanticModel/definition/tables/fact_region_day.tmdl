@@ -1,0 +1,150 @@
+table fact_region_day
+	lineageTag: 214b76e9-2e63-587a-b11b-2332c9ea9993
+
+	column region_key
+		dataType: string
+		isHidden
+		summarizeBy: none
+		lineageTag: 0d364861-b640-5718-9869-2ffdf3785e1e
+		sourceColumn: region_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		formatString: dd mmm yyyy
+		lineageTag: 70a64e0f-2bac-51c8-ba31-08512becb5e1
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column pickups
+		dataType: int64
+		summarizeBy: sum
+		formatString: 0
+		lineageTag: 3851fcfb-1599-5006-a883-bf51100ce082
+		sourceColumn: pickups
+
+		annotation SummarizationSetBy = Automatic
+
+	column pickups_sla_met
+		dataType: int64
+		summarizeBy: sum
+		formatString: 0
+		lineageTag: f403889e-07ec-5991-934a-619a479d1ac8
+		sourceColumn: pickups_sla_met
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliveries
+		dataType: int64
+		summarizeBy: sum
+		formatString: 0
+		lineageTag: c0b63e50-17f4-5599-b09c-658e5c7b2676
+		sourceColumn: deliveries
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliveries_same_day
+		dataType: int64
+		summarizeBy: sum
+		formatString: 0
+		lineageTag: 5620f86d-cf1f-533c-90eb-b464f24df4be
+		sourceColumn: deliveries_same_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column p50_delivery_min
+		dataType: double
+		summarizeBy: sum
+		formatString: #,0.0
+		lineageTag: a5e2d4ec-811a-582b-bb62-2d849d8948da
+		sourceColumn: p50_delivery_min
+
+		annotation SummarizationSetBy = Automatic
+
+	column p90_delivery_min
+		dataType: double
+		summarizeBy: sum
+		formatString: #,0.0
+		lineageTag: 7d5056fd-b2b1-513b-9321-e9567cabb398
+		sourceColumn: p90_delivery_min
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_couriers
+		dataType: int64
+		summarizeBy: sum
+		formatString: 0
+		lineageTag: 64799b88-932c-58bb-8ff5-897e50f649e5
+		sourceColumn: active_couriers
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_parcels
+		dataType: int64
+		summarizeBy: sum
+		formatString: 0
+		lineageTag: 7074bed7-8ac9-508d-94f5-a18f9f1e6de8
+		sourceColumn: total_parcels
+
+		annotation SummarizationSetBy = Automatic
+
+	column pickup_sla_rate
+		dataType: double
+		summarizeBy: sum
+		formatString: #,0.0
+		lineageTag: 88a0f3e8-4293-5a40-b140-88028c29ab1a
+		sourceColumn: pickup_sla_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column same_day_rate
+		dataType: double
+		summarizeBy: sum
+		formatString: #,0.0
+		lineageTag: a78fbb03-1985-5da6-b683-54406a73b2ad
+		sourceColumn: same_day_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column parcels_per_courier
+		dataType: double
+		summarizeBy: sum
+		formatString: #,0.0
+		lineageTag: c3f8b825-e990-52b2-8f85-e27f0765cb5c
+		sourceColumn: parcels_per_courier
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_parcels_last_week
+		dataType: int64
+		summarizeBy: sum
+		formatString: 0
+		lineageTag: b12741dc-abc4-5d67-b5ba-08cdc7f5fe2b
+		sourceColumn: total_parcels_last_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column wow_change
+		dataType: double
+		summarizeBy: sum
+		formatString: #,0.0
+		lineageTag: 0aa2063c-12d8-5b3b-bb64-b85300fe2ed8
+		sourceColumn: wow_change
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_region_day = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_region_day.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"region_key", type text}, {"date", type date}, {"pickups", Int64.Type}, {"pickups_sla_met", Int64.Type}, {"deliveries", Int64.Type}, {"deliveries_same_day", Int64.Type}, {"p50_delivery_min", type number}, {"p90_delivery_min", type number}, {"active_couriers", Int64.Type}, {"total_parcels", Int64.Type}, {"pickup_sla_rate", type number}, {"same_day_rate", type number}, {"parcels_per_courier", type number}, {"total_parcels_last_week", Int64.Type}, {"wow_change", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

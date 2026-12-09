@@ -1,0 +1,59 @@
+table dim_courier
+	lineageTag: 50841ae1-6cc3-5eba-9bf6-46e2c949cde3
+
+	column courier_key
+		dataType: string
+		isKey
+		summarizeBy: none
+		lineageTag: 16815ef3-54b7-57e8-bb43-305f5a650fcd
+		sourceColumn: courier_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_code
+		dataType: string
+		isHidden
+		summarizeBy: none
+		lineageTag: 72d005fa-401f-5ce7-a31e-74fbfcbf8def
+		sourceColumn: city_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column courier_id
+		dataType: int64
+		summarizeBy: none
+		formatString: 0
+		lineageTag: 573272e7-2953-5f66-916e-ba2668886947
+		sourceColumn: courier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_region_key
+		dataType: string
+		isHidden
+		summarizeBy: none
+		lineageTag: 998b7a7e-c083-59cb-ab7e-e19092e71da3
+		sourceColumn: home_region_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column parcels_handled
+		dataType: int64
+		summarizeBy: sum
+		formatString: 0
+		lineageTag: e1d9f67b-d52c-52c6-8bd7-acda18e09a14
+		sourceColumn: parcels_handled
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_courier = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_courier.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"courier_key", type text}, {"city_code", type text}, {"courier_id", Int64.Type}, {"home_region_key", type text}, {"parcels_handled", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

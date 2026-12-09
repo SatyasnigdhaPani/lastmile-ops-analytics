@@ -1,0 +1,75 @@
+table agg_scan_compliance_courier
+	lineageTag: 3b80ff70-2d21-56a0-a3bc-7d45945d1825
+
+	column courier_key
+		dataType: string
+		summarizeBy: none
+		lineageTag: 8e04a956-7788-5bc1-ab5c-5aea6a81caac
+		sourceColumn: courier_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_key
+		dataType: string
+		isHidden
+		summarizeBy: none
+		lineageTag: 2ecd5fa6-b02c-5b01-a50e-b45cb8d0e301
+		sourceColumn: region_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column scan_type
+		dataType: string
+		summarizeBy: none
+		lineageTag: 4d8d30e9-1ded-50e1-9135-cc09929227f8
+		sourceColumn: scan_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column scans
+		dataType: int64
+		summarizeBy: sum
+		formatString: 0
+		lineageTag: 16181731-7873-51c9-89d4-5e8023276b5d
+		sourceColumn: scans
+
+		annotation SummarizationSetBy = Automatic
+
+	column median_scan_distance
+		dataType: double
+		formatString: #,0
+		summarizeBy: sum
+		lineageTag: 5bb8182e-f7f8-50dd-abb8-6ac8726f98cb
+		sourceColumn: median_scan_distance
+
+		annotation SummarizationSetBy = Automatic
+
+	column p90_scan_distance
+		dataType: double
+		formatString: #,0
+		summarizeBy: sum
+		lineageTag: be75a025-8c96-5382-9e1b-4c44add7e700
+		sourceColumn: p90_scan_distance
+
+		annotation SummarizationSetBy = Automatic
+
+	column far_scan_rate
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: sum
+		lineageTag: 6dcce7d5-bf2b-5446-9f77-abd7eda53f0f
+		sourceColumn: far_scan_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition agg_scan_compliance_courier = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "agg_scan_compliance_courier.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"courier_key", type text}, {"region_key", type text}, {"scan_type", type text}, {"scans", Int64.Type}, {"median_scan_distance", type number}, {"p90_scan_distance", type number}, {"far_scan_rate", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

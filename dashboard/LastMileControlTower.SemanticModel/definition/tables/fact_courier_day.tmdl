@@ -1,0 +1,133 @@
+table fact_courier_day
+	lineageTag: 6bf31580-9c85-55e5-9cd3-7615635cd532
+
+	column courier_key
+		dataType: string
+		isHidden
+		summarizeBy: none
+		lineageTag: 87323b44-267b-5165-8556-e060b785d920
+		sourceColumn: courier_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		formatString: dd mmm yyyy
+		lineageTag: 0087f3a4-a6ae-5070-8adc-4dcd0774ba16
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column pickups
+		dataType: int64
+		summarizeBy: sum
+		formatString: 0
+		lineageTag: 797c9528-f523-5d77-a302-35a8a35848da
+		sourceColumn: pickups
+
+		annotation SummarizationSetBy = Automatic
+
+	column pickups_sla_met
+		dataType: int64
+		summarizeBy: sum
+		formatString: 0
+		lineageTag: d9e629c0-7d8b-50f8-8f9a-2c8ca716efe0
+		sourceColumn: pickups_sla_met
+
+		annotation SummarizationSetBy = Automatic
+
+	column pickups_late
+		dataType: int64
+		summarizeBy: sum
+		formatString: 0
+		lineageTag: e58b9fdb-d347-5c84-94be-e84b5618d769
+		sourceColumn: pickups_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliveries
+		dataType: int64
+		summarizeBy: sum
+		formatString: 0
+		lineageTag: 3181ec3c-35eb-5004-8bab-f798711eed9e
+		sourceColumn: deliveries
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliveries_same_day
+		dataType: int64
+		summarizeBy: sum
+		formatString: 0
+		lineageTag: d84cddd4-593d-5af1-848f-6d7d2bf92153
+		sourceColumn: deliveries_same_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_tasks
+		dataType: int64
+		summarizeBy: sum
+		formatString: 0
+		lineageTag: ac4443cb-c96f-5b06-898f-e84103249e5e
+		sourceColumn: total_tasks
+
+		annotation SummarizationSetBy = Automatic
+
+	column aois_visited
+		dataType: int64
+		summarizeBy: sum
+		formatString: 0
+		lineageTag: db30e7df-ff95-5089-8ba6-497ab42f77d6
+		sourceColumn: aois_visited
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_hours
+		dataType: double
+		summarizeBy: sum
+		formatString: #,0.0
+		lineageTag: 8d9b7097-c901-5753-a5e1-7e5cd3fadd77
+		sourceColumn: active_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column median_delivery_min
+		dataType: double
+		summarizeBy: sum
+		formatString: #,0.0
+		lineageTag: 491d336e-b831-5994-96e7-f882c5b99a01
+		sourceColumn: median_delivery_min
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_bin
+		dataType: int64
+		summarizeBy: none
+		isHidden
+		formatString: 0
+		lineageTag: 0922f50b-570d-53a0-99e2-ee80d520858a
+		sourceColumn: load_bin
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_band
+		dataType: string
+		summarizeBy: none
+		lineageTag: 31a3d044-e0f0-5782-b4f3-b3d14e73e7b3
+		sourceColumn: load_band
+		sortByColumn: load_bin
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_courier_day = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_courier_day.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"courier_key", type text}, {"date", type date}, {"pickups", Int64.Type}, {"pickups_sla_met", Int64.Type}, {"pickups_late", Int64.Type}, {"deliveries", Int64.Type}, {"deliveries_same_day", Int64.Type}, {"total_tasks", Int64.Type}, {"aois_visited", Int64.Type}, {"active_hours", type number}, {"median_delivery_min", type number}, {"load_bin", Int64.Type}, {"load_band", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

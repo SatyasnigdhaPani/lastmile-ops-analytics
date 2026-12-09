@@ -1,0 +1,97 @@
+table fact_delivery
+	lineageTag: f226c7ad-dacd-5163-8888-301b1a4d2c4f
+
+	column package_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		lineageTag: e5673ad1-031b-5b21-85dc-eea73b924dbd
+		sourceColumn: package_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_key
+		dataType: string
+		isHidden
+		summarizeBy: none
+		lineageTag: d2e4a712-de9b-52c6-a4f2-de152eb7d950
+		sourceColumn: region_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column courier_key
+		dataType: string
+		isHidden
+		summarizeBy: none
+		lineageTag: 6d2b4dc6-670b-5af0-887b-c8a84984cb34
+		sourceColumn: courier_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column aoi_type
+		dataType: string
+		summarizeBy: none
+		lineageTag: 8b9ba884-8958-53a3-9b7e-1da55e2a3952
+		sourceColumn: aoi_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		formatString: dd mmm yyyy
+		lineageTag: 1d1babab-f141-5eb3-89b2-523d4cd75925
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column hour
+		dataType: int64
+		summarizeBy: none
+		isHidden
+		formatString: 0
+		lineageTag: 3ae66748-07b6-55d3-b639-691828cc03e9
+		sourceColumn: hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column same_day
+		dataType: int64
+		isHidden
+		summarizeBy: sum
+		formatString: 0
+		lineageTag: 967b2e66-c97c-5ce7-86ff-1ceb0c93b7a1
+		sourceColumn: same_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column accept_to_delivery_min
+		dataType: double
+		summarizeBy: sum
+		formatString: #,0.0
+		lineageTag: 2604c7f4-26c7-5b99-ae39-d9ad151bf91a
+		sourceColumn: accept_to_delivery_min
+
+		annotation SummarizationSetBy = Automatic
+
+	column scan_distance
+		dataType: double
+		summarizeBy: sum
+		formatString: #,0.0
+		lineageTag: 4acc2e11-9a00-5759-84c3-cb8d70d59a1d
+		sourceColumn: scan_distance
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_delivery = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_delivery.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"package_id", type text}, {"region_key", type text}, {"courier_key", type text}, {"aoi_type", type text}, {"date", type date}, {"hour", Int64.Type}, {"same_day", Int64.Type}, {"accept_to_delivery_min", type number}, {"scan_distance", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,237 @@
+table Measures
+	lineageTag: 17b26449-905d-58bc-a257-727d65b33b5e
+
+	/// Pickups that passed data-quality checks.
+	measure Pickups = COUNTROWS ( fact_pickup )
+		formatString: #,0
+		displayFolder: 1 Volume
+		lineageTag: 11a4d444-8c67-5c5b-8402-b773e0dcc41c
+
+	/// Deliveries that passed data-quality checks.
+	measure Deliveries = COUNTROWS ( fact_delivery )
+		formatString: #,0
+		displayFolder: 1 Volume
+		lineageTag: e0827ba7-8fd4-509e-9269-4a7ce2c6c6d6
+
+	/// Pickups plus deliveries.
+	measure 'Total Parcels' = [Pickups] + [Deliveries]
+		formatString: #,0
+		displayFolder: 1 Volume
+		lineageTag: 7a2d576a-cab3-5fc9-967e-8c1a188bc384
+
+	/// Couriers with at least one task in the selection.
+	measure 'Active Couriers' = DISTINCTCOUNT ( fact_courier_day[courier_key] )
+		formatString: #,0
+		displayFolder: 1 Volume
+		lineageTag: ff1cccaf-9549-5fb3-8de1-5500018c396b
+
+	/// Courier x working-day combinations.
+	measure 'Courier-days' = COUNTROWS ( fact_courier_day )
+		formatString: #,0
+		displayFolder: 1 Volume
+		lineageTag: 830c7cd5-a561-527e-ad4c-14114f5b50b0
+
+	/// Average pickups + deliveries a courier handles per working day.
+	measure 'Tasks per Courier-day' = DIVIDE ( SUM ( fact_courier_day[total_tasks] ), [Courier-days] )
+		formatString: 0.0
+		displayFolder: 1 Volume
+		lineageTag: 81e622a5-b4f9-5289-9f84-adae63fa5d93
+
+	/// Pickups made after the promised 2-hour window closed.
+	measure 'Late Pickups' = CALCULATE ( [Pickups], fact_pickup[sla_status] = "late" )
+		formatString: #,0
+		displayFolder: 2 Service
+		lineageTag: 009bd76b-5fee-5154-9c84-658a3ae42f8f
+
+	/// Share of pickups made before the promised window closed (early counts as met).
+	measure 'Pickup SLA %' = DIVIDE ( [Pickups] - [Late Pickups], [Pickups] )
+		formatString: 0.0%
+		displayFolder: 2 Service
+		lineageTag: 485c2325-739e-5ffe-ba8f-2d0ec687a484
+
+	/// Share of pickups that were late.
+	measure 'Late Rate %' = DIVIDE ( [Late Pickups], [Pickups] )
+		formatString: 0.00%
+		displayFolder: 2 Service
+		lineageTag: b0ff0db2-77d8-5c72-bdcb-28a6fe088918
+
+	/// Share of deliveries completed on the day they were accepted.
+	measure 'Same-day Delivery %' = DIVIDE ( SUM ( fact_delivery[same_day] ), [Deliveries] )
+		formatString: 0.0%
+		displayFolder: 2 Service
+		lineageTag: 5ad9785e-6e0c-5854-902f-8e1eb37bef80
+
+	/// Median minutes from accept to delivered.
+	measure 'Median Delivery (min)' = MEDIAN ( fact_delivery[accept_to_delivery_min] )
+		formatString: #,0
+		displayFolder: 2 Service
+		lineageTag: cb50afc8-ff8e-56f8-9023-2338d42cfdde
+
+	/// 90th percentile minutes from accept to delivered: the slow tail.
+	measure 'P90 Delivery (min)' = PERCENTILEX.INC ( fact_delivery, fact_delivery[accept_to_delivery_min], 0.9 )
+		formatString: #,0
+		displayFolder: 2 Service
+		lineageTag: 6a70c8d0-881a-51ae-8f01-5aa0b9173896
+
+	/// Late-pickup rate computed from courier-day totals (use with load band).
+	measure 'Late Rate by Load %' = DIVIDE ( SUM ( fact_courier_day[pickups_late] ), SUM ( fact_courier_day[pickups] ) )
+		formatString: 0.00%
+		displayFolder: 3 Workload
+		lineageTag: 46fd9810-50e0-54d9-bdde-60cb24355093
+
+	/// Share of all late pickups that happened on courier-days above the selected cap.
+	measure 'Overloaded Share of Late %' =
+			VAR cap = [Selected Cap]
+			RETURN
+			    DIVIDE (
+			        CALCULATE ( SUM ( fact_courier_day[pickups_late] ), fact_courier_day[total_tasks] > cap ),
+			        SUM ( fact_courier_day[pickups_late] )
+			    )
+		formatString: 0.0%
+		displayFolder: 3 Workload
+		lineageTag: f5d988ea-5dc5-5b0f-bde4-90172d11aa76
+
+	/// Daily task cap chosen on the slicer (default 40).
+	measure 'Selected Cap' = SELECTEDVALUE ( 'Daily Cap'[Daily Cap], 40 )
+		formatString: 0
+		displayFolder: 3 Workload
+		lineageTag: c845eb6e-f3e5-5c20-a5c2-77b696ed8a74
+
+	/// Tasks above the cap that would move to extra couriers.
+	measure 'Overflow Tasks' =
+			VAR cap = [Selected Cap]
+			RETURN
+			    SUMX (
+			        FILTER ( fact_courier_day, fact_courier_day[total_tasks] > cap ),
+			        fact_courier_day[total_tasks] - cap
+			    )
+		formatString: #,0
+		displayFolder: 3 Workload
+		lineageTag: 8b82392d-603b-5f9f-9cd3-04972391946e
+
+	/// Average extra couriers needed per day if overflow goes to couriers loaded at a normal 27 tasks.
+	measure 'Extra Couriers per Day' = DIVIDE ( DIVIDE ( [Overflow Tasks], 27 ), DISTINCTCOUNT ( fact_courier_day[date] ) )
+		formatString: 0.0
+		displayFolder: 3 Workload
+		lineageTag: bbafee09-c6cf-5a19-b60d-eec99d1f3d4c
+
+	/// Extra couriers needed on the busiest day in the selection.
+	measure 'Peak Extra Couriers' = MAXX ( VALUES ( dim_date[date] ), DIVIDE ( [Overflow Tasks], 27 ) )
+		formatString: 0
+		displayFolder: 3 Workload
+		lineageTag: 7d0cca0f-4d45-5c0b-bef2-347f747609cc
+
+	/// Late pickups that would not happen if overloaded courier-days ran at the normal-load late rate.
+	measure 'Late Pickups Avoided' =
+			VAR cap = [Selected Cap]
+			VAR normalRate =
+			    CALCULATE (
+			        DIVIDE ( SUM ( fact_courier_day[pickups_late] ), SUM ( fact_courier_day[pickups] ) ),
+			        fact_courier_day[total_tasks] >= 20,
+			        fact_courier_day[total_tasks] <= 34
+			    )
+			VAR overloaded = FILTER ( fact_courier_day, fact_courier_day[total_tasks] > cap )
+			RETURN
+			    SUMX ( overloaded, fact_courier_day[pickups_late] )
+			        - SUMX ( overloaded, fact_courier_day[pickups] ) * normalRate
+		formatString: #,0
+		displayFolder: 3 Workload
+		lineageTag: dadad7dd-454d-5b9e-8de5-c90aa7df2a7e
+
+	/// Pickup SLA if the daily cap were enforced.
+	measure 'SLA with Cap %' =
+			VAR p = SUM ( fact_courier_day[pickups] )
+			VAR late = SUM ( fact_courier_day[pickups_late] )
+			RETURN DIVIDE ( p - ( late - [Late Pickups Avoided] ), p )
+		formatString: 0.00%
+		displayFolder: 3 Workload
+		lineageTag: ecfb3591-37c1-50b2-8d77-5eb547b68384
+
+	/// Pickup SLA from courier-day totals (comparable with SLA with Cap %).
+	measure 'SLA Today %' = DIVIDE ( SUM ( fact_courier_day[pickups_sla_met] ), SUM ( fact_courier_day[pickups] ) )
+		formatString: 0.00%
+		displayFolder: 3 Workload
+		lineageTag: 1b8e85de-31e3-5dee-bb3e-1705b75dafa0
+
+	/// Scans made more than 1 km from the parcel's address.
+	measure 'Far Scans' =
+			CALCULATE ( COUNTROWS ( fact_delivery ), fact_delivery[scan_distance] > 1000 )
+			    + CALCULATE ( COUNTROWS ( fact_pickup ), fact_pickup[scan_distance] > 1000 )
+		formatString: #,0
+		displayFolder: 4 Scans
+		lineageTag: 1ea2b11f-b9f7-56bf-91cd-43508615950e
+
+	/// Share of GPS-tagged scans made more than 1 km from the address.
+	measure 'Far Scan %' =
+			DIVIDE (
+			    [Far Scans],
+			    COUNT ( fact_delivery[scan_distance] ) + COUNT ( fact_pickup[scan_distance] )
+			)
+		formatString: 0.0%
+		displayFolder: 4 Scans
+		lineageTag: b65f5500-9422-5972-98e2-8a259af7681d
+
+	/// Far-scan share for delivery scans.
+	measure 'Delivery Far Scan %' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( fact_delivery ), fact_delivery[scan_distance] > 1000 ),
+			    COUNT ( fact_delivery[scan_distance] )
+			)
+		formatString: 0.0%
+		displayFolder: 4 Scans
+		lineageTag: 2d220b48-a923-5ac5-a37b-623cb3fb5f20
+
+	/// Far-scan share for pickup scans.
+	measure 'Pickup Far Scan %' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( fact_pickup ), fact_pickup[scan_distance] > 1000 ),
+			    COUNT ( fact_pickup[scan_distance] )
+			)
+		formatString: 0.0%
+		displayFolder: 4 Scans
+		lineageTag: b1d3ed7c-35fd-5c6c-8068-a25cf79935eb
+
+	/// Scans in each distance band.
+	measure Scans = SUM ( agg_scan_distance_bands[scans] )
+		formatString: #,0
+		displayFolder: 4 Scans
+		lineageTag: aa7e241e-bd23-56cc-81e6-bda4577614d6
+
+	/// Region-days flagged by the rolling z-score.
+	measure Anomalies = COUNTROWS ( fact_anomalies )
+		formatString: #,0
+		displayFolder: 5 Anomalies
+		lineageTag: 491f639a-c73e-5d60-936b-865988e9fe7d
+
+	/// Region-days where pickup SLA fell 3+ standard deviations below its 14-day norm.
+	measure 'SLA Drop Alerts' = CALCULATE ( [Anomalies], fact_anomalies[metric] = "pickup_sla_rate", fact_anomalies[direction] = "drop" )
+		formatString: #,0
+		displayFolder: 5 Anomalies
+		lineageTag: 603b6d44-f1dc-5c93-943d-5ded1cabdd11
+
+	/// Region-days with unusually high parcel volume.
+	measure 'Volume Spikes' = CALCULATE ( [Anomalies], fact_anomalies[metric] = "total_parcels", fact_anomalies[direction] = "spike" )
+		formatString: #,0
+		displayFolder: 5 Anomalies
+		lineageTag: d91a23af-c23d-5dd5-b4cd-64e6aa9ede56
+
+	/// Late rate for one level of a breach driver.
+	measure 'Driver Late Rate %' = DIVIDE ( SUM ( agg_breach_drivers[late_pickups] ), SUM ( agg_breach_drivers[pickups] ) )
+		formatString: 0.00%
+		displayFolder: 2 Service
+		lineageTag: 92ff27ff-9603-553a-8bc0-8eb6e8cd7b79
+
+	column Value
+		dataType: double
+		isHidden
+		lineageTag: 71e9a317-6a58-585e-a444-82479875f614
+		summarizeBy: none
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures = m
+		mode: import
+		source = #table(type table [Value = number], {})
+
+	annotation PBI_ResultType = Table

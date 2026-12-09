@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder", "dim_date", "dim_region", "dim_courier", "dim_hour", "fact_pickup", "fact_delivery", "fact_courier_day", "fact_region_day", "fact_anomalies", "agg_scan_distance_bands", "agg_scan_compliance_courier", "agg_breach_drivers", "Measures", "Daily Cap"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBIDesktopVersion = 2.160.1233.0
+
+ref table dim_date
+ref table dim_region
+ref table dim_courier
+ref table dim_hour
+ref table fact_pickup
+ref table fact_delivery
+ref table fact_courier_day
+ref table fact_region_day
+ref table fact_anomalies
+ref table agg_scan_distance_bands
+ref table agg_scan_compliance_courier
+ref table agg_breach_drivers
+ref table Measures
+ref table 'Daily Cap'
+

@@ -1,0 +1,13 @@
+city_code,scan_type,distance_band,scans
+cq,delivery,1) 0-50,379104
+cq,delivery,2) 50-200,346669
+cq,delivery,3) 200-500,111384
+cq,delivery,4) 500-1000,28936
+cq,delivery,5) 1000-5000,44723
+cq,delivery,6) 5000+,13460
+cq,pickup,1) 0-50,284529
+cq,pickup,2) 50-200,346461
+cq,pickup,3) 200-500,123435
+cq,pickup,4) 500-1000,49779
+cq,pickup,5) 1000-5000,38354
+cq,pickup,6) 5000+,6277

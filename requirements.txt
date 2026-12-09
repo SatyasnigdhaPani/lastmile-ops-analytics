@@ -1,0 +1,14 @@
+﻿duckdb>=1.1
+pandas>=2.2
+pyarrow>=17
+numpy
+scipy
+statsmodels
+matplotlib
+seaborn
+xlsxwriter
+openpyxl
+requests
+tqdm
+notebook
+ipykernel

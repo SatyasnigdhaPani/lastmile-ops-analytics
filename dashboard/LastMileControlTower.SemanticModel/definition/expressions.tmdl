@@ -1,0 +1,8 @@
+/// Folder holding the CSVs produced by scripts/03_build_kpis.py
+expression DataFolder = "D:\Portfolio\lastmile-ops-analytics\data\processed\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 9c37c076-17b6-5699-9a5f-26a9e8b681bf
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
