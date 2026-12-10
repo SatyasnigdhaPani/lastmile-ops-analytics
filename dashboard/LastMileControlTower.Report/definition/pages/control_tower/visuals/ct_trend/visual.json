@@ -38,13 +38,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Pickups"
                 }
               },
-              "queryRef": "Measures.Pickups",
+              "queryRef": "_Measures.Pickups",
               "nativeQueryRef": "Pickups"
             },
             {
@@ -52,13 +52,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Deliveries"
                 }
               },
-              "queryRef": "Measures.Deliveries",
+              "queryRef": "_Measures.Deliveries",
               "nativeQueryRef": "Deliveries"
             }
           ]
@@ -82,7 +82,7 @@
             }
           },
           "selector": {
-            "metadata": "Measures.Pickups"
+            "metadata": "_Measures.Pickups"
           }
         },
         {
@@ -100,7 +100,7 @@
             }
           },
           "selector": {
-            "metadata": "Measures.Deliveries"
+            "metadata": "_Measures.Deliveries"
           }
         }
       ],

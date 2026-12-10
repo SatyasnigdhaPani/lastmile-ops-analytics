@@ -38,13 +38,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Total Parcels"
                 }
               },
-              "queryRef": "Measures.Total Parcels",
+              "queryRef": "_Measures.Total Parcels",
               "nativeQueryRef": "Total Parcels"
             }
           ]
@@ -68,7 +68,7 @@
             }
           },
           "selector": {
-            "metadata": "Measures.Total Parcels"
+            "metadata": "_Measures.Total Parcels"
           }
         }
       ],

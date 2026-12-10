@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Peak Extra Couriers"
                 }
               },
-              "queryRef": "Measures.Peak Extra Couriers",
+              "queryRef": "_Measures.Peak Extra Couriers",
               "nativeQueryRef": "Peak Extra Couriers",
               "displayName": "Extra couriers, busiest day"
             }

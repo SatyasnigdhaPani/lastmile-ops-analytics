@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Same-day Delivery %"
                 }
               },
-              "queryRef": "Measures.Same-day Delivery %",
+              "queryRef": "_Measures.Same-day Delivery %",
               "nativeQueryRef": "Same-day Delivery %",
               "displayName": "Same-day delivery"
             }

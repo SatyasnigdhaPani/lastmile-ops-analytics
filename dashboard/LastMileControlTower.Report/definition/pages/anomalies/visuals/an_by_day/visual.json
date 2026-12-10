@@ -38,13 +38,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Anomalies"
                 }
               },
-              "queryRef": "Measures.Anomalies",
+              "queryRef": "_Measures.Anomalies",
               "nativeQueryRef": "Anomalies"
             }
           ]

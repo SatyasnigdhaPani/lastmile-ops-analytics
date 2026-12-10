@@ -15,6 +15,7 @@ from pathlib import Path
 from config import DATA_PROCESSED, ROOT
 
 NAME = "LastMileControlTower"
+MT = "_Measures"  # "Measures" is a reserved table name in Power BI
 OUT = ROOT / "dashboard"
 SM = OUT / f"{NAME}.SemanticModel"
 RP = OUT / f"{NAME}.Report"
@@ -268,7 +269,7 @@ def csv_table(name: str, cols) -> str:
 
 
 def measures_table() -> str:
-    out = ["table Measures", f"\tlineageTag: {lineage()}", ""]
+    out = [f"table {MT}", f"\tlineageTag: {lineage()}", ""]
     for name, dax, fmt, folder, desc in MEASURES:
         out.append(f"\t/// {desc}")
         out.append(f"\tmeasure {tmdl_name(name)} =" + tmdl_expr(dax, "\t\t\t"))
@@ -278,7 +279,7 @@ def measures_table() -> str:
         out.append("")
     out += ["\tcolumn Value", "\t\tdataType: double", "\t\tisHidden", f"\t\tlineageTag: {lineage()}",
             "\t\tsummarizeBy: none", "\t\tsourceColumn: Value", "", "\t\tannotation SummarizationSetBy = Automatic", "",
-            "\tpartition Measures = m", "\t\tmode: import",
+            f"\tpartition {MT} = m", "\t\tmode: import",
             "\t\tsource = #table(type table [Value = number], {})", "",
             "\tannotation PBI_ResultType = Table", ""]
     return "\n".join(out)
@@ -302,7 +303,7 @@ def build_model(data_folder: str) -> None:
         "$schema": f"{SCHEMA}/item/semanticModel/definitionProperties/1.0.0/schema.json",
         "version": "4.2", "settings": {}})
     write(d / "database.tmdl", "database\n\tcompatibilityLevel: 1601\n\n")
-    names = list(TABLES) + ["Measures", "Daily Cap"]
+    names = list(TABLES) + [MT, "Daily Cap"]
     order = json.dumps(["DataFolder"] + names)
     refs = "\n".join(f"ref table {tmdl_name(n)}" for n in names)
     write(d / "model.tmdl", (
@@ -318,7 +319,7 @@ def build_model(data_folder: str) -> None:
         f"\tlineageTag: {lineage()}\n\n\tannotation PBI_ResultType = Text\n\n\tannotation PBI_NavigationStepName = Navigation\n\n"))
     for name, cols in TABLES.items():
         write(d / "tables" / f"{name}.tmdl", csv_table(name, cols))
-    write(d / "tables" / "Measures.tmdl", measures_table())
+    write(d / "tables" / f"{MT}.tmdl", measures_table())
     write(d / "tables" / "Daily Cap.tmdl", cap_table())
     rel = []
     for ft, fc, tt, tc in RELATIONSHIPS:
@@ -343,7 +344,8 @@ def color(hex_):
     return {"solid": {"color": lit(hex_)}}
 
 
-def measure(name, table="Measures"):
+def measure(name, table=None):
+    table = table or MT
     return {"Measure": {"Expression": {"SourceRef": {"Entity": table}}, "Property": name}}
 
 
@@ -574,7 +576,7 @@ def build_pages():
           objects={"values": [{"properties": {"backColor": {"solid": {"color": {"expr": fill_rule}}},
                                               "fontColor": color(TEXT)},
                                "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}],
-                                            "metadata": "Measures.Late Rate %"}}],
+                                            "metadata": f"{MT}.Late Rate %"}}],
                    "columnHeaders": [{"properties": {"fontColor": color(MUTED), "backColor": color(PANEL)}}],
                    "rowHeaders": [{"properties": {"fontColor": color(MUTED), "backColor": color(PANEL)}}],
                    "subTotals": [{"properties": {"rowSubtotals": lit(False), "columnSubtotals": lit(False)}}]},

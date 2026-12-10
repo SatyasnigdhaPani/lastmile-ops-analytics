@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Far Scan %"
                 }
               },
-              "queryRef": "Measures.Far Scan %",
+              "queryRef": "_Measures.Far Scan %",
               "nativeQueryRef": "Far Scan %",
               "displayName": "Far scans (>1 km)"
             }

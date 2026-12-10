@@ -38,13 +38,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Late Rate by Load %"
                 }
               },
-              "queryRef": "Measures.Late Rate by Load %",
+              "queryRef": "_Measures.Late Rate by Load %",
               "nativeQueryRef": "Late Rate by Load %"
             }
           ]

@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "SLA Drop Alerts"
                 }
               },
-              "queryRef": "Measures.SLA Drop Alerts",
+              "queryRef": "_Measures.SLA Drop Alerts",
               "nativeQueryRef": "SLA Drop Alerts",
               "displayName": "SLA drop alerts"
             }

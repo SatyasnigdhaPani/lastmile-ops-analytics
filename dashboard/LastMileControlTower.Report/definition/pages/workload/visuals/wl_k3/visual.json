@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Late Pickups Avoided"
                 }
               },
-              "queryRef": "Measures.Late Pickups Avoided",
+              "queryRef": "_Measures.Late Pickups Avoided",
               "nativeQueryRef": "Late Pickups Avoided",
               "displayName": "Late pickups avoided"
             }

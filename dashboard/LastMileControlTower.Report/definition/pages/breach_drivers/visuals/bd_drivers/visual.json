@@ -38,13 +38,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Driver Late Rate %"
                 }
               },
-              "queryRef": "Measures.Driver Late Rate %",
+              "queryRef": "_Measures.Driver Late Rate %",
               "nativeQueryRef": "Driver Late Rate %"
             }
           ]
@@ -57,7 +57,7 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Measures"
+                    "Entity": "_Measures"
                   }
                 },
                 "Property": "Driver Late Rate %"

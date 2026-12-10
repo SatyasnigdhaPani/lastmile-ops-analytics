@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "SLA with Cap %"
                 }
               },
-              "queryRef": "Measures.SLA with Cap %",
+              "queryRef": "_Measures.SLA with Cap %",
               "nativeQueryRef": "SLA with Cap %",
               "displayName": "Pickup SLA with cap"
             }

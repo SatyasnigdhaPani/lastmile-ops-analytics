@@ -56,13 +56,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Scans"
                 }
               },
-              "queryRef": "Measures.Scans",
+              "queryRef": "_Measures.Scans",
               "nativeQueryRef": "Scans"
             }
           ]

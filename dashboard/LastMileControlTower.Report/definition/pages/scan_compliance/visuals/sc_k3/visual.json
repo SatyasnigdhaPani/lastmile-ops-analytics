@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Delivery Far Scan %"
                 }
               },
-              "queryRef": "Measures.Delivery Far Scan %",
+              "queryRef": "_Measures.Delivery Far Scan %",
               "nativeQueryRef": "Delivery Far Scan %",
               "displayName": "Delivery far scans"
             }

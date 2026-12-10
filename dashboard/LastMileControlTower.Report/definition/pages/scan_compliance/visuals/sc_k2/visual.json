@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Pickup Far Scan %"
                 }
               },
-              "queryRef": "Measures.Pickup Far Scan %",
+              "queryRef": "_Measures.Pickup Far Scan %",
               "nativeQueryRef": "Pickup Far Scan %",
               "displayName": "Pickup far scans"
             }

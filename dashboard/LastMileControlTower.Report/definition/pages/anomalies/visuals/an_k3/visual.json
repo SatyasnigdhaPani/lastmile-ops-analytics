@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Volume Spikes"
                 }
               },
-              "queryRef": "Measures.Volume Spikes",
+              "queryRef": "_Measures.Volume Spikes",
               "nativeQueryRef": "Volume Spikes",
               "displayName": "Volume spikes"
             }

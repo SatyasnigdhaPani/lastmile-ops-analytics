@@ -6,7 +6,7 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["DataFolder", "dim_date", "dim_region", "dim_courier", "dim_hour", "fact_pickup", "fact_delivery", "fact_courier_day", "fact_region_day", "fact_anomalies", "agg_scan_distance_bands", "agg_scan_compliance_courier", "agg_breach_drivers", "Measures", "Daily Cap"]
+annotation PBI_QueryOrder = ["DataFolder", "dim_date", "dim_region", "dim_courier", "dim_hour", "fact_pickup", "fact_delivery", "fact_courier_day", "fact_region_day", "fact_anomalies", "agg_scan_distance_bands", "agg_scan_compliance_courier", "agg_breach_drivers", "_Measures", "Daily Cap"]
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
@@ -24,6 +24,6 @@ ref table fact_anomalies
 ref table agg_scan_distance_bands
 ref table agg_scan_compliance_courier
 ref table agg_breach_drivers
-ref table Measures
+ref table _Measures
 ref table 'Daily Cap'
 

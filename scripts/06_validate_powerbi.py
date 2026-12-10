@@ -85,6 +85,12 @@ def check_model() -> int:
     def has_col(t, c):
         return t in tables and c in tables[t]
 
+    # Power BI Desktop refuses to open a model that uses one of its reserved table names
+    for t in tables:
+        if t.lower() in {"measures"}:
+            print(f"  RESERVED table name: {t}")
+            errors += 1
+
     rel = (definition / "relationships.tmdl").read_text(encoding="utf-8")
     for m in re.finditer(r"(from|to)Column:\s*(\w+)\.(\w+)", rel):
         if not has_col(m.group(2), m.group(3)):

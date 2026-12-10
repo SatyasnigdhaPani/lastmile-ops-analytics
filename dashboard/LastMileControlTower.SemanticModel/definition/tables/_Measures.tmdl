@@ -1,4 +1,4 @@
-table Measures
+table _Measures
 	lineageTag: 17b26449-905d-58bc-a257-727d65b33b5e
 
 	/// Pickups that passed data-quality checks.
@@ -230,7 +230,7 @@ table Measures
 
 		annotation SummarizationSetBy = Automatic
 
-	partition Measures = m
+	partition _Measures = m
 		mode: import
 		source = #table(type table [Value = number], {})
 

@@ -38,13 +38,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Tasks per Courier-day"
                 }
               },
-              "queryRef": "Measures.Tasks per Courier-day",
+              "queryRef": "_Measures.Tasks per Courier-day",
               "nativeQueryRef": "Tasks per Courier-day"
             }
           ]
@@ -56,13 +56,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Late Rate by Load %"
                 }
               },
-              "queryRef": "Measures.Late Rate by Load %",
+              "queryRef": "_Measures.Late Rate by Load %",
               "nativeQueryRef": "Late Rate by Load %"
             }
           ]
@@ -74,13 +74,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Courier-days"
                 }
               },
-              "queryRef": "Measures.Courier-days",
+              "queryRef": "_Measures.Courier-days",
               "nativeQueryRef": "Courier-days"
             }
           ]

@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Overloaded Share of Late %"
                 }
               },
-              "queryRef": "Measures.Overloaded Share of Late %",
+              "queryRef": "_Measures.Overloaded Share of Late %",
               "nativeQueryRef": "Overloaded Share of Late %",
               "displayName": "Late pickups from over-cap days"
             }

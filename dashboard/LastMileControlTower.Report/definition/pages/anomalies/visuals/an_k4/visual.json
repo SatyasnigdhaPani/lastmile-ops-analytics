@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "P90 Delivery (min)"
                 }
               },
-              "queryRef": "Measures.P90 Delivery (min)",
+              "queryRef": "_Measures.P90 Delivery (min)",
               "nativeQueryRef": "P90 Delivery (min)",
               "displayName": "P90 delivery (min)"
             }

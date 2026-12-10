@@ -38,13 +38,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Courier-days"
                 }
               },
-              "queryRef": "Measures.Courier-days",
+              "queryRef": "_Measures.Courier-days",
               "nativeQueryRef": "Courier-days"
             }
           ]

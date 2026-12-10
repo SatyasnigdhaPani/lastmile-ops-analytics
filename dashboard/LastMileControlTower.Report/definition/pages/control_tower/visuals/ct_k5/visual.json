@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Tasks per Courier-day"
                 }
               },
-              "queryRef": "Measures.Tasks per Courier-day",
+              "queryRef": "_Measures.Tasks per Courier-day",
               "nativeQueryRef": "Tasks per Courier-day",
               "displayName": "Tasks / courier-day"
             }
