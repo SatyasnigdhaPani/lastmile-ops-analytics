@@ -96,7 +96,7 @@ EXPORTS = {
                END AS load_band
         FROM kpi_courier_day WHERE total_tasks > 0""",
     "fact_region_day": f"SELECT {RK}, day AS date, * EXCLUDE (city_code, region_id, day) FROM kpi_region_day",
-    "fact_anomalies": f"SELECT {RK}, day AS date, metric, value, baseline, z_score, direction FROM kpi_anomalies",
+    "fact_anomalies": f"SELECT {RK}, day::DATE AS date, metric, value, baseline, z_score, direction FROM kpi_anomalies",
     # small summary tables
     "agg_workload_curve": "SELECT * FROM kpi_workload_curve",
     "agg_breach_drivers": "SELECT * FROM kpi_breach_drivers",
